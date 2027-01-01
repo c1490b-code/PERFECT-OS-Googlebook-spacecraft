@@ -61,3 +61,10 @@ target //private/devices/google/spacecraft:spacecraft/kernel.
 Preserve upstream build configuration; make CTHB ARM64 adaptations
 separately; exact upstream version alignment; verify before changing;
 non-destructive steps; no system partition or boot changes.
+
+## Update 2027-01-01
+- New repo: PERFECT-OS-Googlebook-spacecraft (SHA-1, kernel home)
+- Hub repo: PERFECT-OS-Googlebook-incorporate (catalog + staging + sync)
+- Incorporate sync workflow installed in spacecraft + both OS repos
+- GitHub Actions versions upgraded/verified
+
