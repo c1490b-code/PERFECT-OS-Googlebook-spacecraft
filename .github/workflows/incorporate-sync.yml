@@ -1,0 +1,24 @@
+name: Incorporate sync
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 8 * * 1"
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Pull staged material from incorporate hub
+        run: |
+          git clone --depth 1 https://github.com/c1490b-code/PERFECT-OS-Googlebook-incorporate.git /tmp/hub
+          mkdir -p incorporate
+          cp -r /tmp/hub/incorporate/spacecraft/. incorporate/ 2>/dev/null || echo "nothing staged"
+      - name: Commit if changed
+        run: |
+          git config user.name "perfect-os-sync"
+          git config user.email "sync@perfect-os.invalid"
+          git add -A
+          git diff --cached --quiet || git commit -m "Sync incorporate material from PERFECT-OS-Googlebook-incorporate"
+          git push
