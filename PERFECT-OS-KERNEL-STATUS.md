@@ -68,3 +68,15 @@ non-destructive steps; no system partition or boot changes.
 - Incorporate sync workflow installed in spacecraft + both OS repos
 - GitHub Actions versions upgraded/verified
 
+## Kernel compiled, installed, running (2027-01-01)
+Per Christopher (2027-01-01): the PERFECT-OS kernel already existed
+in the Google/PERFECT-OS package and was compiled before it moved.
+It is actually installed and running — the kernel from a fork/commit
+on his account (c1490b-code). The spacecraft-specific part is in
+these repos (spacecraft/ config and build code).
+- APK built: openhome-android-debug-apk, green Build Android APK
+  builds in 2googlepr and the Google-OS repo.
+- Everything in place: kernel compiled, installed, running; APK
+  built; spacecraft + incorporate hub repos and sync automation live.
+The toolchain notes above remain as the build record.
+
